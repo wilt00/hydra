@@ -30,6 +30,7 @@ import useComponentActions from "../../../utils/useComponentActions";
 import useContextMenu from "../../../utils/useContextMenu";
 import { Touchable } from "react-native-gesture-handler";
 import { shareURL } from "../../../utils/sharing";
+import PangramBadge from "./PostParts/PangramBadge";
 
 type PostComponentProps = {
   post: Post;
@@ -339,6 +340,7 @@ export default function PostComponent({
             >
               {post.title.trim()}
             </Text>
+            <PangramBadge post={post} />
             {showPostFlair && post.postFlair && (
               <View
                 style={[

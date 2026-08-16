@@ -22,6 +22,7 @@ import { AccountProvider } from "../contexts/AccountContext";
 import { InboxProvider } from "../contexts/InboxContext";
 import { MediaViewerProvider } from "../contexts/MediaViewerContext";
 import { ModalProvider } from "../contexts/ModalProvider";
+import { PangramProvider } from "../contexts/PangramContext";
 import NavigationProvider, {
   sentryNavigationIntegration,
 } from "../contexts/NavigationContext";
@@ -118,28 +119,30 @@ function RootLayout() {
           <AccountProvider>
             <SubscriptionsProvider>
               <SettingsProvider>
-                <ToastProvider>
-                  <TabScrollProvider>
-                    <NavigationProvider>
-                      <ActionSheetProvider>
-                        <ActionSheetBgProvider>
-                          <InboxProvider>
-                            <ModalProvider>
-                              <MediaViewerProvider>
-                                <SubredditProvider>
-                                  <StartupModalProvider>
-                                    <SubscribeToHydra />
-                                    <Tabs />
-                                  </StartupModalProvider>
-                                </SubredditProvider>
-                              </MediaViewerProvider>
-                            </ModalProvider>
-                          </InboxProvider>
-                        </ActionSheetBgProvider>
-                      </ActionSheetProvider>
-                    </NavigationProvider>
-                  </TabScrollProvider>
-                </ToastProvider>
+                <PangramProvider>
+                  <ToastProvider>
+                    <TabScrollProvider>
+                      <NavigationProvider>
+                        <ActionSheetProvider>
+                          <ActionSheetBgProvider>
+                            <InboxProvider>
+                              <ModalProvider>
+                                <MediaViewerProvider>
+                                  <SubredditProvider>
+                                    <StartupModalProvider>
+                                      <SubscribeToHydra />
+                                      <Tabs />
+                                    </StartupModalProvider>
+                                  </SubredditProvider>
+                                </MediaViewerProvider>
+                              </ModalProvider>
+                            </InboxProvider>
+                          </ActionSheetBgProvider>
+                        </ActionSheetProvider>
+                      </NavigationProvider>
+                    </TabScrollProvider>
+                  </ToastProvider>
+                </PangramProvider>
               </SettingsProvider>
             </SubscriptionsProvider>
           </AccountProvider>

@@ -24,6 +24,7 @@ import NewComment from "../../Modals/NewComment";
 import Time from "../../../utils/Time";
 import { Touchable } from "react-native-gesture-handler";
 import { shareURL } from "../../../utils/sharing";
+import PangramBadge from "./PostParts/PangramBadge";
 
 type PostDetailsComponentProps = {
   postDetail: PostDetail;
@@ -76,6 +77,10 @@ export default function PostDetailsComponent({
           >
             {postDetail.title}
           </Text>
+          <PangramBadge
+            post={postDetail}
+            containerStyle={styles.pangramBadgeContainer}
+          />
           {!mediaCollapsed && <PostSummary summary={postSummary} />}
           {!mediaCollapsed && <PostMedia post={postDetail} />}
           <View style={styles.metadataContainer}>
@@ -347,6 +352,10 @@ const styles = StyleSheet.create({
     fontSize: 20,
     marginBottom: 10,
     paddingHorizontal: 15,
+  },
+  pangramBadgeContainer: {
+    paddingHorizontal: 15,
+    marginBottom: 5,
   },
   metadataContainer: {
     marginTop: 5,

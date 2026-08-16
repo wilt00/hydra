@@ -36,6 +36,18 @@ export default function GeneralRoot() {
             onPress: () => pushURL("hydra://settings/general/filters"),
           },
           {
+            key: "pangram",
+            icon: (
+              <MaterialCommunityIcons
+                name="robot-outline"
+                size={24}
+                color={theme.text}
+              />
+            ),
+            text: "Pangram AI Detection",
+            onPress: () => pushURL("hydra://settings/general/pangram"),
+          },
+          {
             key: "openInHydra",
             icon: <Feather name="external-link" size={24} color={theme.text} />,
             text: "Open in Hydra",

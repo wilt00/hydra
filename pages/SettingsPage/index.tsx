@@ -26,6 +26,7 @@ import Gestures from "./General/Gestures";
 import Stats from "./Stats";
 import AppIcon from "./General/AppIcon/AppIcon";
 import AppIconDetails from "./General/AppIcon/AppIconDetails";
+import Pangram from "./General/Pangram";
 
 /**
  * Important to load this lazily since the guide loads the large documentation
@@ -71,6 +72,7 @@ export default function SettingsPage({
         {relativePath === "settings/general/legal" && <Legal />}
         {relativePath === "settings/general/externalLinks" && <ExternalLinks />}
         {relativePath === "settings/general/modifyLinks" && <ModifyLinks />}
+        {relativePath === "settings/general/pangram" && <Pangram />}
 
         {relativePath === "settings/theme" && <Theme />}
         {relativePath === "settings/themeMaker" && <ThemeMaker />}
