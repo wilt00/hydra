@@ -165,11 +165,14 @@ export function PangramProvider({ children }: React.PropsWithChildren) {
 
   const connect = useCallback(
     async (loginUser: PangramUser) => {
-      const user = await checkPangramSession(loginUser.sessionId);
-      await storeSessionId(user.sessionId);
+      // The Pangram login page has already authenticated this session. Match
+      // the browser extension by accepting the user payload it posts instead
+      // of immediately re-checking it; the check-session endpoint can briefly
+      // return "Not authenticated" while a new login is being established.
+      await storeSessionId(loginUser.sessionId);
       sessionGeneration.current++;
-      setSessionId(user.sessionId);
-      storeEmail(user.email ?? loginUser.email);
+      setSessionId(loginUser.sessionId);
+      storeEmail(loginUser.email);
       storeEnabled(true);
     },
     [storeEmail, storeEnabled],
