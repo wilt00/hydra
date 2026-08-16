@@ -9,6 +9,12 @@ import { PangramUser } from "../../api/Pangram";
 import { ModalContext } from "../../contexts/ModalContext";
 import { PangramContext } from "../../contexts/PangramContext";
 
+const EXTENSION_STORE_HOSTS = [
+  "chromewebstore.google.com",
+  "chrome.google.com",
+  "addons.mozilla.org",
+];
+
 const INJECTED_JAVASCRIPT = `
   (() => {
     if (window.__hydraPangramBridge) return true;
@@ -85,6 +91,13 @@ export default function PangramLogin() {
           setSupportMultipleWindows={false}
           injectedJavaScriptBeforeContentLoaded={INJECTED_JAVASCRIPT}
           injectedJavaScript={INJECTED_JAVASCRIPT}
+          onShouldStartLoadWithRequest={({ url }) => {
+            try {
+              return !EXTENSION_STORE_HOSTS.includes(new URL(url).hostname);
+            } catch {
+              return true;
+            }
+          }}
           onMessage={handleMessage}
         />
         {connecting && (

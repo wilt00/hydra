@@ -164,16 +164,24 @@ export function PangramProvider({ children }: React.PropsWithChildren) {
   }, [clearSession, storeEmail]);
 
   const connect = useCallback(
-    async (loginUser: PangramUser) => {
+    (loginUser: PangramUser) => {
       // The Pangram login page has already authenticated this session. Match
       // the browser extension by accepting the user payload it posts instead
       // of immediately re-checking it; the check-session endpoint can briefly
       // return "Not authenticated" while a new login is being established.
-      await storeSessionId(loginUser.sessionId);
       sessionGeneration.current++;
       setSessionId(loginUser.sessionId);
       storeEmail(loginUser.email);
       storeEnabled(true);
+
+      // Do not hold the WebView open while secure storage completes. Pangram
+      // immediately navigates its extension login flow to browser onboarding.
+      // The in-memory session is already usable, and persistence failures must
+      // not turn a successful Pangram login into an authentication error.
+      storeSessionId(loginUser.sessionId).catch((error) =>
+        console.error("Unable to persist Pangram session", error),
+      );
+      return Promise.resolve();
     },
     [storeEmail, storeEnabled],
   );
